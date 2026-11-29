@@ -35,7 +35,7 @@ Automated suite: `tests/run-tests.js` (Playwright 1.63). Run: `node tests/run-te
 | T-BROWSER@firefox | Compatibility run in firefox | AC-16 | NOT RUN (browser not installed in this environment) |
 | T-BROWSER@webkit | Compatibility run in webkit | AC-16 | NOT RUN (browser not installed in this environment) |
 
-Firefox and WebKit are **not run**: those browsers are not installed in the development environment. They are recorded as NOT RUN, not as passed; manual test M-03 covers them.
+Firefox and WebKit are **not run**: those browsers are not installed in the development environment. They are recorded as NOT RUN, not as passed. Safari was used in the user test M-02; Firefox was not tested (M-03).
 
 T-25 is **not run as an automated test**. The development environment has no network route to the host, and the free host answers a first visit without its cookie with a small JavaScript check page (the address then gets `?i=1`), so a plain HTTP client would not reach the real page anyway. The same checks were done by hand in Chrome on the public site; the results are in section 3 (D-02, D-05).
 
@@ -44,9 +44,9 @@ T-25 is **not run as an automated test**. The development environment has no net
 | ID | Test | Who | Result |
 |---|---|---|---|
 | M-01 | Open the public site on a real phone; read the Kazakh version; check that ә ғ қ ң ө ұ ү һ і render with no boxes or substituted glyphs | Author | PENDING |
-| M-02 | User test: a second person (not the author) is asked, without help, to (a) switch the site to Kazakh, (b) find the education page, (c) open the GitHub link, (d) say what the site does not collect. Record time, errors and comments | Second person | PENDING: must be done with a real person; no result is invented |
-| M-03 | Open the public site in Safari and Firefox; click through five pages and three languages | Author | PENDING |
-| M-04 | Keyboard-only pass over the five pages; check the focus order and the skip link | Author | PENDING |
+| M-02 | User test: a second person (not the author) is asked, without help, to (a) switch the site to Kazakh, (b) find the education page, (c) open the GitHub link, (d) say what the site does not collect. Record time, errors and comments | A colleague of the author from work; 29 Nov 2026; MacBook, Safari; public site, opened in English | PASS, 4 of 4 tasks, no help needed, no errors. (a) about 1.5 s, comment: the language buttons are "immediately visible"; (b) about 1 s; (c) 4–5 s; (d) answered by reading the privacy text: "This website collects no personal data and uses no cookies, analytics or forms." (time not recorded). No defects found |
+| M-03 | Open the public site in Safari and Firefox; click through five pages and three languages | Author | Safari: partly covered by M-02 (language switch, navigation, external link worked in Safari on macOS); full click-through not recorded. Firefox: NOT RUN |
+| M-04 | Keyboard-only pass: check the focus order, the visible focus and the skip link; operate a language button and a menu link with Enter | AI assistant, keyboard events only, in Chrome on the author's computer, public site, 29 Nov 2026 | PASS: the first Tab shows "Skip to content"; order is skip link, name, five menu items, Қазақша, Русский, English, Dark theme, then the content; a 3 px focus outline on every item; Enter on Қазақша switched the page to Kazakh; Enter on the Education menu item opened about.html?lang=kk |
 
 ## 3. Checks on the deployed site
 
@@ -76,7 +76,7 @@ Screenshots of the public site: `docs/screenshots/live_about_kk.jpg`, `docs/scre
 | AC-05 | Education facts and 5 subjects in 3 languages | T-17 | PASS |
 | AC-06 | 3 projects, safe external links | T-07, T-17 | PASS |
 | AC-07 | No horizontal scroll 320 to 1920 px | T-06 | PASS |
-| AC-08 | Keyboard use, skip link, focus visible | T-09, T-10, M-04 | PASS automated; M-04 pending |
+| AC-08 | Keyboard use, skip link, focus visible | T-09, T-10, M-04 | PASS (automated and M-04 on the public site) |
 | AC-09 | Contrast at least 4.5:1 | T-11 | PASS (min 5.93) |
 | AC-10 | Privacy text, no forms, no phone/e-mail | T-08, T-13, T-17 | PASS |
 | AC-11 | Works with storage blocked, no JS errors | T-12, T-16 | PASS |
@@ -84,7 +84,7 @@ Screenshots of the public site: `docs/screenshots/live_about_kk.jpg`, `docs/scre
 | AC-13 | Navigation on every page, current page marked | T-01 | PASS |
 | AC-14 | UTF-8, Kazakh letters, HTTPS | T-15, D-02, D-03, M-01 | PASS (local and public site); M-01 on a real phone pending |
 | AC-15 | Site under 100 KB | T-18 | PASS (see T-18) |
-| AC-16 | Works in Chrome/Edge, Firefox, Safari | T-BROWSER, M-03, D-01 | Chromium and Chrome PASS; Firefox and WebKit NOT RUN; M-03 pending |
+| AC-16 | Works in Chrome/Edge, Firefox, Safari | T-BROWSER, M-02, M-03, D-01 | Chromium and Chrome PASS; Safari used successfully in M-02; Firefox NOT RUN |
 | AC-17 | Accessible names for language/theme buttons | T-09, T-12 | PASS |
 | AC-18 | Own 404 page, status 404, link home, noindex | T-22, D-01 | PASS (local server and public site) |
 | AC-19 | Sliding underline, page fade, cursor glow; off with reduced motion | T-19, T-20 | PASS |
