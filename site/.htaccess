@@ -21,7 +21,16 @@ ErrorDocument 404 /404.html
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 </IfModule>
 
-# 4. Correct text encoding for every page, script and style sheet.
+# 4. Caching. The host lets browsers keep files for 30 days. Pages are re-checked on every visit, so a change shows at once;
+#    CSS and JS keep the long cache because the pages link them with a content hash (?v=...).
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+    Header unset Expires
+  </FilesMatch>
+</IfModule>
+
+# 5. Correct text encoding for every page, script and style sheet.
 AddDefaultCharset UTF-8
 <IfModule mod_mime.c>
   AddCharset UTF-8 .html .css .js .svg
