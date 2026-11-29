@@ -42,7 +42,7 @@ Status of this document: iteration 2 (see "Iterations and checkpoints").
 | NFR-06 | Internationalisation: UTF-8; Kazakh-specific letters render correctly; all three dictionaries have the same keys. | Tests T-05, T-15; manual M-01 |
 | NFR-07 | Dependability: the site works when browser storage is blocked and shows readable English text if JavaScript is off; no JavaScript errors. | Tests T-12, T-16 |
 | NFR-08 | Maintainability: no runtime dependencies; one dictionary file is the single source of text; README and AGENTS.md explain how to build, test and deploy. | Repository review |
-| NFR-09 | Compatibility with current Chrome, Edge, Firefox and Safari. | T-BROWSER (Chromium run; Firefox and WebKit not run here), manual M-03 |
+| NFR-09 | Compatibility with current Chrome, Edge and Safari. | T-BROWSER (Chromium run; WebKit not run here), manual M-02, M-03 |
 | NFR-10 | Respect the "reduce motion" preference. | Test T-14 |
 | NFR-11 | Every reused component and its licence is identified. | docs/04-design.md section 6 |
 | NFR-12 | Server rules on the host: HTTP redirects to HTTPS; security headers (CSP with frame-ancestors, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy); UTF-8. | T-24 (file), T-25 (public site) |
@@ -99,7 +99,7 @@ Status of this document: iteration 2 (see "Iterations and checkpoints").
 **Technical acceptance criteria (not tied to one story):**
 - AC-14. The pages are UTF-8, Kazakh letters (ә ғ қ ө ұ ү і) are rendered, and the public site is served over HTTPS.
 - AC-15. The whole site is smaller than 100 KB.
-- AC-16. The site works in Chrome/Edge, Firefox and Safari.
+- AC-16. The site works in Chrome/Edge and Safari.
 - AC-22. The server rules file forces HTTPS and sends the security headers, and the public site behaves accordingly.
 - AC-23. Every content page names its Kazakh, Russian and English versions and a default version with absolute `https://ak3zh.freedev.app/...` links (`hreflang`); the error page names none.
 

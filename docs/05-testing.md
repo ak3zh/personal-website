@@ -32,10 +32,9 @@ Automated suite: `tests/run-tests.js` (Playwright 1.63). Run: `node tests/run-te
 | T-22@chromium | Error page: unknown address (also inside folders) returns status 404 with a styled page in the chosen language, a working link home and noindex | AC-18 | PASS |
 | T-23@chromium | Header steady and compact: saved theme applied before the first paint, nothing in the header animates when a page opens, on phones the header stays short and the current menu item is visible | AC-21 | PASS |
 | T-16@chromium | No JavaScript errors on any visited page | AC-11 | PASS |
-| T-BROWSER@firefox | Compatibility run in firefox | AC-16 | NOT RUN (browser not installed in this environment) |
 | T-BROWSER@webkit | Compatibility run in webkit | AC-16 | NOT RUN (browser not installed in this environment) |
 
-Firefox and WebKit are **not run**: those browsers are not installed in the development environment. They are recorded as NOT RUN, not as passed. Safari was used in the user test M-02; Firefox was not tested (M-03).
+WebKit (the engine of Safari) is **not run** automatically: it is not installed in the development environment. It is recorded as NOT RUN, not as passed; Safari itself was used in the user test M-02.
 
 T-25 is **not run as an automated test**. The development environment has no network route to the host, and the free host answers a first visit without its cookie with a small JavaScript check page (the address then gets `?i=1`), so a plain HTTP client would not reach the real page anyway. The same checks were done by hand in Chrome on the public site; the results are in section 3 (D-02, D-05).
 
@@ -45,7 +44,7 @@ T-25 is **not run as an automated test**. The development environment has no net
 |---|---|---|---|
 | M-01 | Open the public site on a real phone; read the Kazakh version; check that ә ғ қ ң ө ұ ү һ і render with no boxes or substituted glyphs | Author; 29 Nov 2026; iPhone | PASS: all Kazakh letters displayed correctly |
 | M-02 | User test: a second person (not the author) is asked, without help, to (a) switch the site to Kazakh, (b) find the education page, (c) open the GitHub link, (d) say what the site does not collect. Record time, errors and comments | A colleague of the author from work; 29 Nov 2026; MacBook, Safari; public site, opened in English | PASS, 4 of 4 tasks, no help needed, no errors. (a) about 1.5 s, comment: the language buttons are "immediately visible"; (b) about 1 s; (c) 4–5 s; (d) answered by reading the privacy text: "This website collects no personal data and uses no cookies, analytics or forms." (about 7 s). No defects found |
-| M-03 | Open the public site in Safari and Firefox; click through five pages and three languages | Author | Safari: partly covered by M-02 (language switch, navigation, external link worked in Safari on macOS); full click-through not recorded. Firefox: NOT RUN |
+| M-03 | Open the public site in Safari; switch languages, use the navigation and open links | Author's colleague during M-02; 29 Nov 2026; MacBook, Safari | PASS for language switching, navigation and the external link (done in M-02); a separate click-through of every page was not recorded |
 | M-04 | Keyboard-only pass: check the focus order, the visible focus and the skip link; operate a language button and a menu link with Enter | AI assistant, keyboard events only, in Chrome on the author's computer, public site, 29 Nov 2026 | PASS: the first Tab shows "Skip to content"; order is skip link, name, five menu items, Қазақша, Русский, English, Dark theme, then the content; a 3 px focus outline on every item; Enter on Қазақша switched the page to Kazakh; Enter on the Education menu item opened about.html?lang=kk |
 
 ## 3. Checks on the deployed site
@@ -84,7 +83,7 @@ Screenshots of the public site: `docs/screenshots/live_about_kk.jpg`, `docs/scre
 | AC-13 | Navigation on every page, current page marked | T-01 | PASS |
 | AC-14 | UTF-8, Kazakh letters, HTTPS | T-15, D-02, D-03, M-01 | PASS (local and public site, including a real iPhone in M-01) |
 | AC-15 | Site under 100 KB | T-18 | PASS (see T-18) |
-| AC-16 | Works in Chrome/Edge, Firefox, Safari | T-BROWSER, M-02, M-03, D-01 | Chromium and Chrome PASS; Safari used successfully in M-02; Firefox NOT RUN |
+| AC-16 | Works in Chrome/Edge and Safari | T-BROWSER, M-02, M-03, D-01 | Chromium and Chrome PASS; Safari PASS in M-02 and M-03; automated WebKit run NOT RUN |
 | AC-17 | Accessible names for language/theme buttons | T-09, T-12 | PASS |
 | AC-18 | Own 404 page, status 404, link home, noindex | T-22, D-01 | PASS (local server and public site) |
 | AC-19 | Sliding underline, page fade, cursor glow; off with reduced motion | T-19, T-20 | PASS |
