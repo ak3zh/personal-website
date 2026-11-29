@@ -29,7 +29,7 @@ A static site: five HTML pages and an error page, one CSS file, three JavaScript
 
 Motion (page transitions, sliding menu underline, cursor glow, hover) lives in `app.js` and `style.css`; numeric values go into a constructed style sheet, never into style attributes. Everything is switched off with the reduced-motion preference.
 
-Hosting: the contents of `site/` (including the hidden `.htaccess`) are uploaded to the `htdocs` folder of InfinityFree free hosting (File Manager or FTP), served over HTTPS on a free `*.freedev.app` subdomain. Nothing runs on the server.
+Hosting: the contents of `site/` (including the hidden `.htaccess`) are uploaded to the `htdocs` folder of InfinityFree free hosting (File Manager or FTP), served over HTTPS on a free `*.freedev.app` subdomain. Nothing runs on the server. The host lets browsers cache files for 30 days, so pages are sent with `Cache-Control: no-cache` and the generator links CSS and JS with a short content hash (`style.css?v=...`): a changed file gets a new address.
 
 ## 5. Design decisions and trade-offs
 

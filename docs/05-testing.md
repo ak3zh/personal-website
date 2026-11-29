@@ -8,7 +8,7 @@ Automated suite: `tests/run-tests.js` (Playwright 1.63). Run: `node tests/run-te
 |---|---|---|---|
 | T-05 | Translations complete: every key has non-empty kk, ru and en text; every key used in HTML exists; page titles/descriptions translated | AC-02, NFR-06 | PASS (keys=84 missing=0 unknown=0) |
 | T-11 | Accessibility: text/background contrast >= 4.5:1 in light and dark themes | AC-09 | PASS (min ratio 5.93) |
-| T-18 | Performance: whole site under 100 KB; any page with its CSS and JS under 60 KB | AC-15 | PASS (site total 74.1 KB in 12 files; largest page bundle 50.7 KB) |
+| T-18 | Performance: whole site under 100 KB; any page with its CSS and JS under 60 KB | AC-15 | PASS (site total 74.5 KB in 12 files; largest page bundle 50.5 KB) |
 | T-24 | Server rules file: 404 page, forced HTTPS, security headers, UTF-8 | AC-22 | PASS (all rules present (checked as text; behaviour is T-25)) |
 | T-25 | Public site: http redirects to https, security headers are sent | AC-22, AC-14 | NOT RUN (needs the public URL (BASE=https://...)) |
 | T-26 | Language alternates: every page lists its kk, ru, en and default address as absolute https links; the error page lists none | AC-23 | PASS (5 pages x 4 links) |
@@ -61,6 +61,7 @@ Public address: https://ak3zh.freedev.app (InfinityFree, free subdomain). Site u
 | D-05 | Security headers on every response: CSP with `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, UTF-8 content type | PASS (the host allows `mod_headers`; no 500 error) |
 | D-06 | Host-injected content: the page loads only `/js/early.js`, `/js/translations.js`, `/js/app.js`; no iframes, banners or ads; no errors in the browser console | PASS |
 | D-07 | `hreflang` links present on the public pages (4 per page) | PASS (29 Nov 2026) |
+| D-08 | Caching: the host lets browsers keep files for 30 days, so a changed page did not show for a returning visitor (defect found on 29 Nov 2026). Fix: pages are now sent with `Cache-Control: no-cache`, and CSS and JS are linked with a content hash (`?v=...`); checked on the public site after the fix | PASS (29 Nov 2026) |
 
 Screenshots of the public site: `docs/screenshots/live_about_kk.jpg`, `docs/screenshots/live_index_en.jpg`.
 
