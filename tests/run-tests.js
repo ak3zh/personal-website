@@ -159,7 +159,7 @@ async function run(browserType, label) {
     if (new Set(rects).size !== 1) { ok = false; detail.push('header differs between pages ' + rects.join(' | ')); }
     const gutter = await p.evaluate(() => getComputedStyle(document.documentElement).scrollbarGutter); if (!/stable/.test(gutter)) { ok = false; detail.push('scrollbar-gutter ' + gutter); }
     const c7 = await browser.newContext(); const p7 = await c7.newPage();
-    await p7.route('**/js/app.js', async r => { await new Promise(res => setTimeout(res, 700)); await r.continue(); });
+    await p7.route('**/js/app.js*', async r => { await new Promise(res => setTimeout(res, 700)); await r.continue(); });
     await p7.goto(BASE + 'about.html?lang=kk', { waitUntil: 'commit' }); await p7.waitForSelector('.nav', { state: 'attached' }); await p7.waitForTimeout(250);
     const early = await p7.evaluate(() => ({ pending: document.documentElement.classList.contains('i18n-pending'), vis: getComputedStyle(document.querySelector('.nav')).visibility }));
     await p7.waitForLoadState('load'); await p7.waitForTimeout(100);
@@ -191,7 +191,7 @@ async function run(browserType, label) {
       const moving = await p9.evaluate(() => document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.site-header')).map(a => (a.effect.target.textContent || a.effect.target.className).trim() + ':' + (a.transitionProperty || a.animationName)));
       if (moving.length) { ok = false; detail.push(pg + ' header animates on load: ' + moving.join(', ')); }
     }
-    await p9.route('**/js/app.js', async r => { await new Promise(res => setTimeout(res, 600)); await r.continue(); });
+    await p9.route('**/js/app.js*', async r => { await new Promise(res => setTimeout(res, 600)); await r.continue(); });
     await p9.goto(BASE + 'index.html', { waitUntil: 'commit' }); await p9.waitForSelector('header', { state: 'attached' }); await p9.waitForTimeout(150);
     const early = await p9.evaluate(() => document.documentElement.getAttribute('data-theme')); if (early !== 'dark') { ok = false; detail.push('saved dark theme applied only after app.js: ' + early); }
     await c9.close();
@@ -225,7 +225,7 @@ async function run(browserType, label) {
     rec('T-18', 'Performance: whole site under 100 KB; any page with its CSS and JS under 60 KB', total < 100 * 1024 && biggestPage < 60 * 1024, 'site total ' + (total / 1024).toFixed(1) + ' KB in ' + files.length + ' files; largest page bundle ' + (biggestPage / 1024).toFixed(1) + ' KB'); }
   // T-24 server rules (static) and T-25 the same rules on the public site
   { const ht = fs.readFileSync(path.join(__dirname, '..', 'site', '.htaccess'), 'utf8');
-    const need = ['ErrorDocument 404 /404.html', 'RewriteCond %{HTTP:X-Forwarded-Proto} !https', 'RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]', "frame-ancestors 'none'", 'X-Content-Type-Options "nosniff"', 'Referrer-Policy', 'AddDefaultCharset UTF-8'];
+    const need = ['ErrorDocument 404 /404.html', 'RewriteCond %{HTTP:X-Forwarded-Proto} !https', 'RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]', "frame-ancestors 'none'", 'X-Content-Type-Options "nosniff"', 'Referrer-Policy', 'AddDefaultCharset UTF-8', 'Header set Cache-Control "no-cache"'];
     const missing = need.filter(n => !ht.includes(n));
     rec('T-24', 'Server rules file: 404 page, forced HTTPS, security headers, UTF-8', missing.length === 0, missing.length ? 'missing: ' + missing.join(' | ') : 'all rules present (checked as text; behaviour is T-25)'); }
   if (DEPLOYED) {
