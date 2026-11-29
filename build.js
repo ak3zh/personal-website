@@ -4,6 +4,9 @@ const EN = w.I18N.en;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const T = (k, tag = 'span', attrs = '') => `<${tag}${attrs} data-i18n="${k}">${esc(EN[k])}</${tag}>`;
 const pages = [['home', 'index.html', 'nav.home'], ['about', 'about.html', 'nav.about'], ['projects', 'projects.html', 'nav.projects'], ['interests', 'interests.html', 'nav.interests'], ['contact', 'contact.html', 'nav.contact']];
+// Public address, used for hreflang links (search engines need absolute URLs).
+const SITE = 'https://ak3zh.freedev.app/';
+const alt = file => page => page === 'notfound' ? '' : ['kk', 'ru', 'en'].map(l => '\n  <link rel="alternate" hreflang="' + l + '" href="' + SITE + file + '?lang=' + l + '">').join('') + '\n  <link rel="alternate" hreflang="x-default" href="' + SITE + file + '">';
 const sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.1-1-.2-1.5A6 6 0 0 1 13.5 3.2 9 9 0 0 0 12 3z"/></svg>';
 // root is '' for normal pages and '/' for 404.html, which the server shows at any wrong address (also inside folders).
 function layout(page, file, body, root = '') {
@@ -17,7 +20,7 @@ function layout(page, file, body, root = '') {
   <meta name="description" content="${esc(EN['meta.' + page + '.desc'])}">
   <title>${esc(EN['meta.' + page + '.title'])}</title>
   <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${root}css/style.css">
+  <link rel="stylesheet" href="${root}css/style.css">${alt(file)(page)}
   <script src="${root}js/early.js"></script>${page === 'notfound' ? '\n  <meta name="robots" content="noindex">' : ''}
 </head>
 <body data-page="${page}">
