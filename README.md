@@ -1,12 +1,14 @@
 # Personal website of Akezhan Bekov
 
+**Live site: https://ak3zh.freedev.app** (free InfinityFree hosting, HTTPS)
+
 A small, fast, three-language (Kazakh, Russian, English) personal website: education, completed subjects, projects, interests and plans, and a GitHub contact link. Course task TSIS #01, "AI-Driven Software Engineering", KBTU.
 
 - No frameworks, no runtime dependencies, no external requests, no cookies, no analytics, no forms.
 - Language switcher (KK / RU / EN) on every page, light/dark theme, accessible navigation, responsive card grid.
 - Calm motion: sliding menu underline, page transitions, hover lift, a soft glow that follows the mouse; all off with "reduce motion".
 - Own trilingual 404 page; server rules force HTTPS and send security headers.
-- Static files only, so it runs on any free host. Public address: see `04_Demo.txt` of the submission (filled in after deployment).
+- Static files only, so it runs on any free host. Release: `v1.0`.
 
 ## Structure
 
@@ -39,8 +41,8 @@ Edit `translations.js` (all three languages must keep the same keys), run `node 
 
 1. Create a free InfinityFree account and a free subdomain (for example `ak3zh.freedev.app`). Do not buy anything.
 2. Open the File Manager (or use FTP with the credentials shown in the control panel) and go to `htdocs`.
-3. Delete the default `index2.html` file, then upload the **contents** of `site/`: the six HTML files, the hidden `.htaccess` file and the `css`, `js`, `assets` folders. If the site shows "500 Internal Server Error" after uploading `.htaccess`, the host rejected a rule: remove the headers block and tell the developer.
-4. Open the address with `https://`, check every page in all three languages, then run the tests with `BASE=...`.
+3. Upload the **contents** of `site/` (the host's default `index2.html` may stay: `index.html` is served first): the six HTML files, the hidden `.htaccess` file and the `css`, `js`, `assets` folders. If the site shows "500 Internal Server Error" after uploading `.htaccess`, the host rejected a rule: remove the headers block and tell the developer.
+4. Open the address with `https://`, check every page in all three languages, then run the tests with `BASE=...`. The free host shows a cookie check page to clients that do not run JavaScript, so if the public run cannot reach the pages, do the checks D-01 to D-07 of `docs/05-testing.md` in a browser.
 Never put passwords or FTP details in this repository.
 
 ## Quality and process
