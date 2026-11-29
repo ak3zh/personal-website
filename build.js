@@ -6,6 +6,10 @@ const T = (k, tag = 'span', attrs = '') => `<${tag}${attrs} data-i18n="${k}">${e
 const pages = [['home', 'index.html', 'nav.home'], ['about', 'about.html', 'nav.about'], ['projects', 'projects.html', 'nav.projects'], ['interests', 'interests.html', 'nav.interests'], ['contact', 'contact.html', 'nav.contact']];
 // Public address, used for hreflang links (search engines need absolute URLs).
 const SITE = 'https://ak3zh.freedev.app/';
+// The host lets browsers cache CSS and JS for 30 days, so each file is linked with a short hash of its content:
+// a changed file gets a new address and returning visitors load the new version.
+const ver = f => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(__dirname, f))).digest('hex').slice(0, 8);
+const V = { css: ver('site/css/style.css'), early: ver('site/js/early.js'), tr: ver('translations.js'), app: ver('site/js/app.js') };
 const alt = file => page => page === 'notfound' ? '' : ['kk', 'ru', 'en'].map(l => '\n  <link rel="alternate" hreflang="' + l + '" href="' + SITE + file + '?lang=' + l + '">').join('') + '\n  <link rel="alternate" hreflang="x-default" href="' + SITE + file + '">';
 const sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.1-1-.2-1.5A6 6 0 0 1 13.5 3.2 9 9 0 0 0 12 3z"/></svg>';
 // root is '' for normal pages and '/' for 404.html, which the server shows at any wrong address (also inside folders).
@@ -20,8 +24,8 @@ function layout(page, file, body, root = '') {
   <meta name="description" content="${esc(EN['meta.' + page + '.desc'])}">
   <title>${esc(EN['meta.' + page + '.title'])}</title>
   <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${root}css/style.css">${alt(file)(page)}
-  <script src="${root}js/early.js"></script>${page === 'notfound' ? '\n  <meta name="robots" content="noindex">' : ''}
+  <link rel="stylesheet" href="${root}css/style.css?v=${V.css}">${alt(file)(page)}
+  <script src="${root}js/early.js?v=${V.early}"></script>${page === 'notfound' ? '\n  <meta name="robots" content="noindex">' : ''}
 </head>
 <body data-page="${page}">
   <a class="skip" href="#content" data-i18n="a11y.skip">${esc(EN['a11y.skip'])}</a>
@@ -50,8 +54,8 @@ ${body}
   <footer class="site-footer">
     <div class="wrap foot">${T('footer.text')}${T('site.role', 'span', ' class="foot-role"')}</div>
   </footer>
-  <script src="${root}js/translations.js"></script>
-  <script src="${root}js/app.js"></script>
+  <script src="${root}js/translations.js?v=${V.tr}"></script>
+  <script src="${root}js/app.js?v=${V.app}"></script>
 </body>
 </html>
 `;
@@ -172,7 +176,16 @@ fs.writeFileSync(path.join(__dirname, 'site', '.htaccess'), [
   '  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"',
   '</IfModule>',
   '',
-  '# 4. Correct text encoding for every page, script and style sheet.',
+  '# 4. Caching. The host lets browsers keep files for 30 days. Pages are re-checked on every visit, so a change shows at once;',
+  '#    CSS and JS keep the long cache because the pages link them with a content hash (?v=...).',
+  '<IfModule mod_headers.c>',
+  '  <FilesMatch "\\.html$">',
+  '    Header set Cache-Control "no-cache"',
+  '    Header unset Expires',
+  '  </FilesMatch>',
+  '</IfModule>',
+  '',
+  '# 5. Correct text encoding for every page, script and style sheet.',
   'AddDefaultCharset UTF-8',
   '<IfModule mod_mime.c>',
   '  AddCharset UTF-8 .html .css .js .svg',
