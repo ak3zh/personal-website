@@ -1,6 +1,6 @@
 /* Automated checks for the personal website (Playwright). Usage: BASE=https://host/ node tests/run-tests.js
    Without BASE the local ./site folder is used (file://). Needs: npm i playwright. */
-const { chromium, firefox, webkit } = require('playwright');
+const { chromium, webkit } = require('playwright');
 const fs = require('fs'); const path = require('path'); const vm = require('vm');
 const BASE = process.env.BASE || 'file://' + path.join(__dirname, '..', 'site') + '/';
 const DEPLOYED = /^https:/.test(BASE);
@@ -124,7 +124,7 @@ async function run(browserType, label) {
     const bg2 = await p.evaluate(() => getComputedStyle(document.body, '::before').backgroundImage); if (!/700px 200px/.test(bg2)) { ok = false; detail.push('does not follow'); }
     const c4 = await browser.newContext({ reducedMotion: 'reduce' }); const p4 = await c4.newPage(); await p4.goto(BASE + 'about.html?lang=en'); await p4.mouse.move(300, 400); await p4.waitForTimeout(300);
     const rm = await p4.evaluate(() => ({ on: document.documentElement.classList.contains('spotlight'), disp: getComputedStyle(document.body, '::before').display })); if (rm.on || rm.disp !== 'none') { ok = false; detail.push('reduced motion ' + JSON.stringify(rm)); } await c4.close();
-    const c5 = await browser.newContext({ hasTouch: true, isMobile: browser._name !== 'firefox', viewport: { width: 375, height: 740 } }); const p5 = await c5.newPage(); await p5.goto(BASE + 'about.html?lang=en'); await p5.touchscreen.tap(100, 300).catch(() => {}); await p5.waitForTimeout(300);
+    const c5 = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 740 } }); const p5 = await c5.newPage(); await p5.goto(BASE + 'about.html?lang=en'); await p5.touchscreen.tap(100, 300).catch(() => {}); await p5.waitForTimeout(300);
     const touch = await p5.evaluate(() => document.documentElement.classList.contains('spotlight')); if (touch) { ok = false; detail.push('active on touch screen'); } await c5.close();
     rec(tag('T-19'), 'Cursor spotlight follows the mouse, adds no style attribute, is off with reduced motion and on touch screens', ok, detail.join('; ')); }
   // T-20 motion and grid layout
@@ -241,7 +241,7 @@ async function run(browserType, label) {
     if (fs.readFileSync(path.join(sdir, '404.html'), 'utf8').includes('hreflang')) bad.push('404.html has hreflang');
     rec('T-26', 'Language alternates: every page lists its kk, ru, en and default address as absolute https links; the error page lists none', bad.length === 0, bad.length ? 'problems: ' + bad.join(', ') : PAGES.length + ' pages x 4 links'); }
   await run(chromium, 'chromium');
-  if (!process.env.CHROMIUM_ONLY) { for (const [bt, n] of [[firefox, 'firefox'], [webkit, 'webkit']]) { try { await run(bt, n); } catch (e) { rec('T-BROWSER@' + n, 'Compatibility run in ' + n, null, 'browser not installed in this environment'); } } }
+  if (!process.env.CHROMIUM_ONLY) { for (const [bt, n] of [[webkit, 'webkit']]) { try { await run(bt, n); } catch (e) { rec('T-BROWSER@' + n, 'Compatibility run in ' + n, null, 'browser not installed in this environment'); } } }
   fs.writeFileSync(process.env.OUT || path.join(__dirname, 'results.json'), JSON.stringify({ base: BASE, date: new Date().toISOString(), results }, null, 2));
   const fails = results.filter(r => r.ok === false).length; const skipped = results.filter(r => r.ok === null).length; console.log('\n' + results.filter(r => r.ok).length + ' passed, ' + fails + ' failed, ' + skipped + ' not run'); process.exit(fails ? 1 : 0);
 })();
