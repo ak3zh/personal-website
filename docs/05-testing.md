@@ -43,7 +43,7 @@ T-25 is **not run as an automated test**. The development environment has no net
 
 | ID | Test | Who | Result |
 |---|---|---|---|
-| M-01 | Open the public site on a real phone; read the Kazakh version; check that ә ғ қ ң ө ұ ү һ і render with no boxes or substituted glyphs | Author | PENDING |
+| M-01 | Open the public site on a real phone; read the Kazakh version; check that ә ғ қ ң ө ұ ү һ і render with no boxes or substituted glyphs | Author; 29 Nov 2026; iPhone | PASS: all Kazakh letters displayed correctly |
 | M-02 | User test: a second person (not the author) is asked, without help, to (a) switch the site to Kazakh, (b) find the education page, (c) open the GitHub link, (d) say what the site does not collect. Record time, errors and comments | A colleague of the author from work; 29 Nov 2026; MacBook, Safari; public site, opened in English | PASS, 4 of 4 tasks, no help needed, no errors. (a) about 1.5 s, comment: the language buttons are "immediately visible"; (b) about 1 s; (c) 4–5 s; (d) answered by reading the privacy text: "This website collects no personal data and uses no cookies, analytics or forms." (about 7 s). No defects found |
 | M-03 | Open the public site in Safari and Firefox; click through five pages and three languages | Author | Safari: partly covered by M-02 (language switch, navigation, external link worked in Safari on macOS); full click-through not recorded. Firefox: NOT RUN |
 | M-04 | Keyboard-only pass: check the focus order, the visible focus and the skip link; operate a language button and a menu link with Enter | AI assistant, keyboard events only, in Chrome on the author's computer, public site, 29 Nov 2026 | PASS: the first Tab shows "Skip to content"; order is skip link, name, five menu items, Қазақша, Русский, English, Dark theme, then the content; a 3 px focus outline on every item; Enter on Қазақша switched the page to Kazakh; Enter on the Education menu item opened about.html?lang=kk |
@@ -82,7 +82,7 @@ Screenshots of the public site: `docs/screenshots/live_about_kk.jpg`, `docs/scre
 | AC-11 | Works with storage blocked, no JS errors | T-12, T-16 | PASS |
 | AC-12 | Reduced motion respected | T-14 | PASS |
 | AC-13 | Navigation on every page, current page marked | T-01 | PASS |
-| AC-14 | UTF-8, Kazakh letters, HTTPS | T-15, D-02, D-03, M-01 | PASS (local and public site); M-01 on a real phone pending |
+| AC-14 | UTF-8, Kazakh letters, HTTPS | T-15, D-02, D-03, M-01 | PASS (local and public site, including a real iPhone in M-01) |
 | AC-15 | Site under 100 KB | T-18 | PASS (see T-18) |
 | AC-16 | Works in Chrome/Edge, Firefox, Safari | T-BROWSER, M-02, M-03, D-01 | Chromium and Chrome PASS; Safari used successfully in M-02; Firefox NOT RUN |
 | AC-17 | Accessible names for language/theme buttons | T-09, T-12 | PASS |
