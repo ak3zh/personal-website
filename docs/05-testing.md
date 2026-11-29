@@ -1,6 +1,6 @@
 # 05. Testing and traceability
 
-Automated suite: `tests/run-tests.js` (Playwright 1.63). Run: `node tests/run-tests.js` for the local files, or `BASE=https://your-site/ node tests/run-tests.js` for the public site. Results of the last local run (2026-11-27): see below. Mutation checks: six deliberate faults were put into a copy of the site (an empty Kazakh text, a removed CSP, low-contrast grey text, a removed reduced-motion rule, a removed rel attribute on an external link, a removed language-button name); the suite failed T-05, T-13, T-11, T-14, T-07 and T-09, exactly the six affected checks, and passed the rest. Later checks of the same kind: hiding the cursor glow under the page background failed T-19 (the test compares screen pixels); removing the early theme and the style settling step failed T-23.
+Automated suite: `tests/run-tests.js` (Playwright 1.63). Run: `node tests/run-tests.js` for the local files, or `BASE=https://your-site/ node tests/run-tests.js` for the public site. Results of the last local run (2026-11-29): see below. Mutation checks: six deliberate faults were put into a copy of the site (an empty Kazakh text, a removed CSP, low-contrast grey text, a removed reduced-motion rule, a removed rel attribute on an external link, a removed language-button name); the suite failed T-05, T-13, T-11, T-14, T-07 and T-09, exactly the six affected checks, and passed the rest. Later checks of the same kind: hiding the cursor glow under the page background failed T-19 (the test compares screen pixels); removing the early theme and the style settling step failed T-23; deleting one `hreflang` line from a page failed T-26.
 
 ## 1. Automated checks and results (local files, Chromium)
 
@@ -8,9 +8,10 @@ Automated suite: `tests/run-tests.js` (Playwright 1.63). Run: `node tests/run-te
 |---|---|---|---|
 | T-05 | Translations complete: every key has non-empty kk, ru and en text; every key used in HTML exists; page titles/descriptions translated | AC-02, NFR-06 | PASS (keys=84 missing=0 unknown=0) |
 | T-11 | Accessibility: text/background contrast >= 4.5:1 in light and dark themes | AC-09 | PASS (min ratio 5.93) |
-| T-18 | Performance: whole site under 100 KB; any page with its CSS and JS under 60 KB | AC-15 | PASS (site total 72.3 KB in 12 files; largest page bundle 50.3 KB) |
+| T-18 | Performance: whole site under 100 KB; any page with its CSS and JS under 60 KB | AC-15 | PASS (site total 74.1 KB in 12 files; largest page bundle 50.7 KB) |
 | T-24 | Server rules file: 404 page, forced HTTPS, security headers, UTF-8 | AC-22 | PASS (all rules present (checked as text; behaviour is T-25)) |
 | T-25 | Public site: http redirects to https, security headers are sent | AC-22, AC-14 | NOT RUN (needs the public URL (BASE=https://...)) |
+| T-26 | Language alternates: every page lists its kk, ru, en and default address as absolute https links; the error page lists none | AC-23 | PASS (5 pages x 4 links) |
 | T-01@chromium | Navigation: 5 pages load, nav links work, aria-current correct | AC-13 | PASS |
 | T-02@chromium | Language switch KK/RU/EN on every page changes h1 and html lang | AC-01, AC-02 | PASS |
 | T-03@chromium | Chosen language persists to another page | AC-03 | PASS (Жобалар) |
@@ -34,25 +35,34 @@ Automated suite: `tests/run-tests.js` (Playwright 1.63). Run: `node tests/run-te
 | T-BROWSER@firefox | Compatibility run in firefox | AC-16 | NOT RUN (browser not installed in this environment) |
 | T-BROWSER@webkit | Compatibility run in webkit | AC-16 | NOT RUN (browser not installed in this environment) |
 
-Firefox and WebKit are **not run**: those browsers are not installed in the development environment. They are recorded as NOT RUN, not as passed; manual test M-03 and the deployed-site checks cover them.
+Firefox and WebKit are **not run**: those browsers are not installed in the development environment. They are recorded as NOT RUN, not as passed; manual test M-03 covers them.
+
+T-25 is **not run as an automated test**. The development environment has no network route to the host, and the free host answers a first visit without its cookie with a small JavaScript check page (the address then gets `?i=1`), so a plain HTTP client would not reach the real page anyway. The same checks were done by hand in Chrome on the public site; the results are in section 3 (D-02, D-05).
 
 ## 2. Manual tests (author and a second person)
 
 | ID | Test | Who | Result |
 |---|---|---|---|
-| M-01 | Open the public site on a real phone; read the Kazakh version; check that ә ғ қ ң ө ұ ү һ і render with no boxes or substituted glyphs | Author | PENDING (after deployment) |
+| M-01 | Open the public site on a real phone; read the Kazakh version; check that ә ғ қ ң ө ұ ү һ і render with no boxes or substituted glyphs | Author | PENDING |
 | M-02 | User test: a second person (not the author) is asked, without help, to (a) switch the site to Kazakh, (b) find the education page, (c) open the GitHub link, (d) say what the site does not collect. Record time, errors and comments | Second person | PENDING: must be done with a real person; no result is invented |
 | M-03 | Open the public site in Safari and Firefox; click through five pages and three languages | Author | PENDING |
 | M-04 | Keyboard-only pass over the five pages; check the focus order and the skip link | Author | PENDING |
 
 ## 3. Checks on the deployed site
 
+Public address: https://ak3zh.freedev.app (InfinityFree, free subdomain). Site uploaded on 27 Nov 2026; pages with `hreflang` uploaded on 29 Nov 2026. Checks made by the author in Google Chrome on macOS: pages opened in the browser, and scripted requests from the page itself (`fetch`) to read status codes and response headers.
+
 | ID | Check | Result |
 |---|---|---|
-| D-01 | `BASE=<public URL> node tests/run-tests.js`: all pages, languages, assets; look for host-injected scripts or banners | PENDING |
-| D-02 | The address starts with https and the certificate is valid; the http address redirects or fails safely | PENDING |
-| D-03 | Every page opens in each language through the public URL and Kazakh letters are correct | PENDING |
-| D-04 | No file from the repository other than `site/` is reachable on the host | PENDING |
+| D-01 | All pages and assets through the public URL: `/` shows our home page (not the host's placeholder `index2.html`); five pages, `404.html`, CSS and JS answer 200; an unknown address answers 404 with our error page in the chosen language | PASS (27 and 29 Nov 2026). The automated run against the public URL is NOT RUN (see T-25 note) |
+| D-02 | The address starts with https and the certificate is valid; `http://ak3zh.freedev.app/contact.html` redirects to `https://` | PASS |
+| D-03 | Every page opens in each language: all `data-i18n` elements filled, no raw keys, `lang` attribute matches; Kazakh letters rendered (checked on home, education, interests and contact in Kazakh, education in Russian, interests in English) | PASS |
+| D-04 | No file from the repository other than `site/` is reachable: `build.js`, `README.md`, `AGENTS.md`, `translations.js`, `tests/`, `docs/` answer 404; `.htaccess` cannot be read; folders such as `/js/` and `/css/` answer 403 (no file listing) | PASS |
+| D-05 | Security headers on every response: CSP with `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, UTF-8 content type | PASS (the host allows `mod_headers`; no 500 error) |
+| D-06 | Host-injected content: the page loads only `/js/early.js`, `/js/translations.js`, `/js/app.js`; no iframes, banners or ads; no errors in the browser console | PASS |
+| D-07 | `hreflang` links present on the public pages (4 per page) | PASS (29 Nov 2026) |
+
+Screenshots of the public site: `docs/screenshots/live_about_kk.jpg`, `docs/screenshots/live_index_en.jpg`.
 
 ## 4. Traceability: acceptance criterion to test to result
 
@@ -71,19 +81,20 @@ Firefox and WebKit are **not run**: those browsers are not installed in the deve
 | AC-11 | Works with storage blocked, no JS errors | T-12, T-16 | PASS |
 | AC-12 | Reduced motion respected | T-14 | PASS |
 | AC-13 | Navigation on every page, current page marked | T-01 | PASS |
-| AC-14 | UTF-8, Kazakh letters, HTTPS | T-15, D-02, D-03, M-01 | Local part PASS; HTTPS and deployed parts PENDING |
+| AC-14 | UTF-8, Kazakh letters, HTTPS | T-15, D-02, D-03, M-01 | PASS (local and public site); M-01 on a real phone pending |
 | AC-15 | Site under 100 KB | T-18 | PASS (see T-18) |
-| AC-16 | Works in Chrome/Edge, Firefox, Safari | T-BROWSER, M-03, D-01 | Chromium only; Firefox and WebKit NOT RUN |
+| AC-16 | Works in Chrome/Edge, Firefox, Safari | T-BROWSER, M-03, D-01 | Chromium and Chrome PASS; Firefox and WebKit NOT RUN; M-03 pending |
 | AC-17 | Accessible names for language/theme buttons | T-09, T-12 | PASS |
-| AC-18 | Own 404 page, status 404, link home, noindex | T-22 | PASS (local server that behaves like the host); public site PENDING |
+| AC-18 | Own 404 page, status 404, link home, noindex | T-22, D-01 | PASS (local server and public site) |
 | AC-19 | Sliding underline, page fade, cursor glow; off with reduced motion | T-19, T-20 | PASS |
 | AC-20 | Cards in a grid on desktop, one column on phones | T-20 | PASS |
 | AC-21 | Header steady and compact, no English flash, saved theme before paint | T-21, T-23 | PASS |
-| AC-22 | HTTPS redirect and security headers | T-24, T-25 | File PASS; public site NOT RUN until deployment |
+| AC-22 | HTTPS redirect and security headers | T-24, T-25, D-02, D-05 | File PASS; public site PASS by hand (D-02, D-05); automated T-25 NOT RUN |
+| AC-23 | Language alternates (`hreflang`) with absolute URLs | T-26, D-07 | PASS |
 
 ## 5. Security checks
 
-- Secret scan of the repository outside `docs/`: no matches for `password|passwd|secret|token|api key|private key` (run 2026-11-27). The word appears in documents only as part of the text of the risk assessment.
+- Secret scan of the repository outside `docs/`: no matches for `password|passwd|secret|token|api key|private key` (run 2026-11-29). The word appears in documents only as part of the text of the risk assessment.
 - External requests: none (T-13). Forms: none (T-08).
 
 ## 6. Test limitations

@@ -101,6 +101,7 @@ Status of this document: iteration 2 (see "Iterations and checkpoints").
 - AC-15. The whole site is smaller than 100 KB.
 - AC-16. The site works in Chrome/Edge, Firefox and Safari.
 - AC-22. The server rules file forces HTTPS and sends the security headers, and the public site behaves accordingly.
+- AC-23. Every content page names its Kazakh, Russian and English versions and a default version with absolute `https://ak3zh.freedev.app/...` links (`hreflang`); the error page names none.
 
 ## 5. Prioritised backlog (MoSCoW)
 
@@ -114,8 +115,8 @@ Status of this document: iteration 2 (see "Iterations and checkpoints").
 | 6 | Visual redesign (Cruip-inspired own CSS) | Should | 2 |
 | 7 | FR-10 light/dark theme, FR-11 skip link | Should / Could | 2 |
 | 8 | Accessible names for language/theme buttons (found by review) | Should | 2 |
-| 9 | Deployment, public-URL tests, screenshots, tag | Must | 3 |
-| 10 | `hreflang` links with absolute URLs (after the URL is known) | Could | 4 |
+| 9 | Deployment, public-URL tests, screenshots, tag | Must | 4 |
+| 10 | `hreflang` links with absolute URLs (after the URL is known; AC-23) | Could | 4 |
 | 11 | FR-13 motion, FR-14 grid, minimalist header (author's feedback) | Should / Could | 3 |
 | 12 | FR-12 error page, NFR-12 server rules, NFR-13 visual stability | Should | 3 |
 
@@ -126,7 +127,7 @@ Status of this document: iteration 2 (see "Iterations and checkpoints").
 | 1 | Requirements, first version of the five pages with three languages, plain visual style | Done |
 | 2 | Visual redesign, dictionary completed (79 keys x 3), automated tests, review fixes | Done |
 | 3 | Changes after the author reviewed the site in his browser: cursor glow, page transitions and hover motion, grid layout, minimalist header without a logo, fixes for header jumps, error page, server rules | Done |
-| 4 | Deployment on free hosting, tests against the public URL, release tag, report | In progress |
+| 4 | Deployment to InfinityFree at https://ak3zh.freedev.app (27 Nov 2026), checks of the public site, `hreflang` links, release tag v1.0, report | Done |
 
 | Checkpoint | What was checked | What changed afterwards |
 |---|---|---|

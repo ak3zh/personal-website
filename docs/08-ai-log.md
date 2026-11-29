@@ -83,5 +83,14 @@ Tool: Claude Code (Anthropic), model `claude-sonnet-5-5` ("Claude Sonnet 5.5"), 
 
 From entry 9 on, the assistant's complete replies are kept in the session record and can be copied into `03_AI_Evidence.pdf` word for word.
 
-### 15. Deployment and report (in progress)
-Entries for deployment, public-URL tests and the report are added when they happen.
+### 15. Deployment
+- **Author's prompts (exact):** `я зарегистрировался на хостинге`, `вошел`; answer to the question whether to create the free hosting account with the address `ak3zh.freedev.app`: `Да, создай`; after passing the host's robot check himself: `готово`
+- **Model for entries 15 and 16:** `claude-opus-5-5` (as shown in the session settings).
+- **Assistant action:** created the free InfinityFree hosting account in the author's browser (the author signed in and passed the robot check himself; nothing was bought), uploaded the contents of `site/` as a zip through the host's File Manager into `htdocs`, then checked the public site: pages and languages, Kazakh letters, error page, http to https redirect, security headers, unreachable repository files, injected content.
+- **Problem found:** the automated suite cannot run against the public address from the development environment (no network route; and the host shows a cookie check page to first-time visitors, so plain HTTP clients do not see the real page). The checks were done by hand in Chrome instead and are recorded as D-01 to D-06; T-25 stays NOT RUN.
+- **Evidence:** `docs/05-testing.md` section 3; screenshots `docs/screenshots/live_*.jpg`.
+
+### 16. Language links, release and report
+- **Author's prompt (exact):** `сделай` (reply to the assistant's plan: add `hreflang` and re-upload, tag v1.0, update the documents, build the submission files)
+- **Assistant action:** added four `hreflang` links per page (finding C1), excluded them from the "no external resources" check in T-13 (they are not loaded), added test T-26 and confirmed by a mutation that it fails when a link is missing; uploaded the five changed pages; updated `docs/01`, `05`, `06`, `07`; created release v1.0; prepared the report, the AI evidence file, the demo file and the presentation.
+- **Evidence:** local run 25 passed, 0 failed, 3 not run (Firefox, WebKit, T-25); D-07 on the public site.
