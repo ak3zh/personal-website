@@ -1,0 +1,67 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"The home page shows a short introduction, key facts (university, high school, GitHub) and links to the main sections.",high,1
+FR-02,FR,,"A language selector (KK, RU, EN) is present on every page and translates all visible text, the page title, the meta description and the accessible labels, and sets the lang attribute of the page.",high,1
+FR-03,FR,,"The education page shows KBTU, the School of Information Technology and Engineering, the major (Information Systems) and the previous high school.",high,1
+FR-04,FR,,"The education page lists the completed subjects with a short, general description.",high,1
+FR-05,FR,,The projects page lists the projects with technologies and a link only where the project is public and safe to link.,high,1
+FR-06,FR,,"The interests page shows hobbies and future plans. Achievements are shown only if the author states real ones (none stated, so none shown).",high,1
+FR-07,FR,,The contact page offers GitHub as the only contact method and a short privacy statement and credits.,high,1
+FR-08,FR,,Main navigation is present on every page and marks the current page.,high,1
+FR-09,FR,,The chosen language is kept when the visitor moves to another page and after reload; an unsupported ?lang= value falls back to a supported language.,high,1
+FR-10,FR,,The visitor can switch between a light and a dark theme; the choice is remembered on the device.,low,2
+FR-11,FR,,Every page has a skip link to the main content.,medium,2
+FR-12,FR,,An unknown address shows the site's own error page (status 404) in the chosen language with a link to the home page.,medium,3
+FR-13,FR,,"Motion that helps orientation: the menu underline slides to the chosen section, content fades out and the next page's blocks rise in, cards react to hover, a soft glow follows the mouse on the background, text fades in after a language change. All of it is off when the visitor asks for reduced motion.",low,3
+FR-14,FR,,"Content blocks are laid out in a grid (three columns on desktop, two on tablets, one on phones) instead of one long column.",medium,3
+FR-15,FR,,"Every main page carries the markers used by the course checking script: data-testid on the KK/RU/EN buttons and data-section on the content blocks (intro, education, subjects, activities, projects, plans, contact, privacy).",high,5
+NFR-01,NFR,,"Accessibility: semantic landmarks, one h1 per page, named buttons, visible keyboard focus, text contrast of at least 4.5:1 in both themes.",high,1
+NFR-02,NFR,,Responsive layout from 320 px to 1920 px without horizontal scrolling.,high,1
+NFR-03,NFR,,Performance: the whole site is under 100 KB; any page with its CSS and JS is under 60 KB; no external requests.,high,1
+NFR-04,NFR,,"Security: Content-Security-Policy, no inline scripts/styles/handlers, rel=""noopener noreferrer"" on external links, text inserted with textContent only, HTTPS on the public site.",high,1
+NFR-05,NFR,,"Privacy: no cookies, analytics, forms or tracking; no phone number, address, grades or documents are published.",high,1
+NFR-06,NFR,,Internationalisation: UTF-8; Kazakh-specific letters render correctly; all three dictionaries have the same keys.,high,1
+NFR-07,NFR,,Dependability: the site works when browser storage is blocked and shows readable English text if JavaScript is off; no JavaScript errors.,high,1
+NFR-08,NFR,,"Maintainability: no runtime dependencies; one dictionary file is the single source of text; README and AGENTS.md explain how to build, test and deploy.",high,1
+NFR-09,NFR,,"Compatibility with current Chrome, Edge and Safari.",medium,1
+NFR-10,NFR,,"Respect the ""reduce motion"" preference.",medium,1
+NFR-11,NFR,,Every reused component and its licence is identified.,medium,2
+NFR-12,NFR,,"Server rules on the host: HTTP redirects to HTTPS; security headers (CSP with frame-ancestors, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy); UTF-8.",medium,3
+NFR-13,NFR,,"Visual stability: the header does not move, flash another language or change colour when a page opens; a saved dark theme is applied before the first paint.",medium,3
+US-01,US,FR-02,As a Kazakh-speaking visitor I want to read the site in Kazakh so that I understand it without translating.,high,1
+AC-01,AC,US-01,"Given the page is opened with ?lang=kk, When it has loaded, Then the headings, navigation and text are Kazakh and <html lang> is kk.",high,1
+US-02,US,FR-02,As a visitor I want to change the language on any page so that I can choose the language I prefer.,high,1
+AC-02,AC,US-02,"Given any of the five pages, When I press KK, RU or EN, Then all text on that page changes to the chosen language without a reload and the pressed button is marked with aria-pressed=""true"".",high,1
+AC-03,AC,US-02,"Given I chose Kazakh on the home page, When I open the projects page from the navigation, Then it is shown in Kazakh.",high,1
+AC-04,AC,US-02,"Given the address contains ?lang=xx, When the page loads, Then a supported language is used and no script from the value is executed.",high,1
+US-03,US,FR-03,As a recruiter I want to see the education and subjects quickly so that I can judge the background.,high,1
+AC-05,AC,US-03,"Given the education page in any language, When it loads, Then KBTU, SITE, Information Systems, the high school and five subjects are shown.",high,1
+US-04,US,FR-05,As a visitor I want to see the projects and open the public code so that I can check the work.,high,1
+AC-06,AC,US-04,"Given the projects page, When it loads, Then three projects are listed, links appear only for projects that are publicly reachable, and each external link opens safely (rel=""noopener noreferrer"").",high,1
+US-05,US,NFR-02,As a visitor on a phone I want the pages to fit the screen so that I do not scroll sideways.,high,1
+AC-07,AC,US-05,"Given a viewport of 320, 375, 768, 1280 or 1920 px, When any page in any language is shown, Then there is no horizontal scrolling.",high,1
+US-06,US,NFR-01,As a keyboard or screen-reader user I want a clear structure so that I can navigate without a mouse.,high,1
+AC-08,AC,US-06,"Given the keyboard only, When I press Tab from the top of a page, Then the skip link comes first, the language buttons can be reached and operated with Enter, and the focus outline is visible.",high,1
+AC-09,AC,US-06,"Given either theme, When any text is shown, Then the contrast with its background is at least 4.5:1.",high,1
+AC-17,AC,US-06,"Given a screen reader, When it reads the language buttons and the theme button, Then the buttons have names (Қазақша, Русский, English) and the theme button is named ""Dark theme"" (translated) and states whether it is on.",high,2
+US-07,US,FR-07,As a privacy-minded visitor I want to know what the site collects so that I can trust it.,high,1
+AC-10,AC,US-07,"Given the contact page, When it loads, Then a privacy statement is shown, the site has no forms or text fields, and no phone number or e-mail address appears on any page.",high,1
+US-08,US,NFR-07,As a visitor with strict browser settings I want the site to keep working so that blocked storage does not break it.,medium,2
+AC-11,AC,US-08,"Given browser storage throws an error, When I use the language and theme buttons, Then they still work and there are no JavaScript errors.",medium,2
+US-09,US,NFR-10,As a visitor sensitive to motion I want animations reduced.,medium,1
+AC-12,AC,US-09,"Given ""reduce motion"" is on, When the home page loads, Then the title animation is off.",medium,1
+US-10,US,FR-08,As a visitor I want the same navigation everywhere so that I never feel lost.,high,1
+AC-13,AC,US-10,"Given any page, When it loads, Then the five navigation links are present and the current page has aria-current=""page"".",high,1
+US-11,US,FR-12,As a visitor who followed a broken link I want a clear error page so that I can get back to the site.,medium,3
+AC-18,AC,US-11,"Given an unknown address (also inside folders), When it opens, Then the server answers 404 with the site's styled page in my language, a link to the home page and noindex.",medium,3
+US-12,US,FR-13,"As a visitor with a mouse I want smooth, calm motion so that I see where I am going.",low,3
+AC-19,AC,US-12,"Given a desktop browser, When I click a menu item, Then the underline slides to it, the content fades out and the next page's content rises in, with my language kept; When I move the mouse, Then a soft glow follows it on the background and adds no style attributes; with reduced motion none of this happens.",low,3
+US-13,US,FR-14,As a visitor I want the content in a compact grid so that I can scan it quickly.,medium,3
+AC-20,AC,US-13,"Given the education, projects, interests or contact page, When it is shown at 1280 px, Then the cards are in rows of three (or two); at 375 px they are in one column.",medium,3
+US-14,US,NFR-13,As a visitor I want a calm header so that pages do not jump.,medium,3
+AC-21,AC,US-14,"Given a saved language and dark theme, When I open any page, Then the header has the same size and place on every page, nothing in it animates on load and no English text flashes first; on phones the header stays short and the current menu item is visible.",medium,3
+AC-14,AC,NFR-06,"The pages are UTF-8, Kazakh letters (ә ғ қ ө ұ ү і) are rendered, and the public site is served over HTTPS.",high,1
+AC-15,AC,NFR-03,The whole site is smaller than 100 KB.,high,1
+AC-16,AC,NFR-09,The site works in Chrome/Edge and Safari.,medium,1
+AC-22,AC,NFR-12,"The server rules file forces HTTPS and sends the security headers, and the public site behaves accordingly.",medium,3
+AC-23,AC,FR-02,"Every content page names its Kazakh, Russian and English versions and a default version with absolute https://ak3zh.freedev.app/... links (hreflang); the error page names none.",high,4
+AC-24,AC,FR-15,"Given any main page at 1280 px or 375 px, When the checking script presses data-testid=""lang-kk"", ""lang-ru"" or ""lang-en"", Then <html lang> becomes kk, ru or en; the eight data-section blocks exist across the pages; every page has <meta charset=""utf-8"">, a viewport tag, a title, alt text on every image and no http:// assets.",high,5
