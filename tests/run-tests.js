@@ -2,7 +2,7 @@
    Without BASE the local ./site folder is used (file://). Needs: npm i playwright. */
 const { chromium, webkit } = require('playwright');
 const fs = require('fs'); const path = require('path'); const vm = require('vm');
-const BASE = process.env.BASE || 'file://' + path.join(__dirname, '..', 'site') + '/';
+const BASE = process.env.BASE || 'file://' + path.join(__dirname, '..', 'src') + '/';
 const DEPLOYED = /^https:/.test(BASE);
 const PAGES = ['index.html', 'about.html', 'projects.html', 'interests.html', 'contact.html'];
 const results = [];
@@ -12,7 +12,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
 
 // For the 404 check on local files: a tiny web server that behaves like the host (unknown address -> 404.html, status 404).
 function startLocalServer() {
-  const http = require('http'); const root = path.join(__dirname, '..', 'site');
+  const http = require('http'); const root = path.join(__dirname, '..', 'src');
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml' };
   const server = http.createServer((req, res) => {
     const rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '') || 'index.html';
@@ -202,29 +202,39 @@ async function run(browserType, label) {
         if (m.h > 120 || !m.visible || !m.pillOk || m.overflow > 0) { ok = false; detail.push('phone ' + lang + ' ' + JSON.stringify(m)); } }
       await c10.close(); }
     rec(tag('T-23'), 'Header steady and compact: saved theme applied before the first paint, nothing in the header animates when a page opens, on phones the header stays short and the current menu item is visible', ok, detail.join('; ')); }
+  // T-27 markers required by the course checking script (TSIS #01 Submission Guide)
+  { let ok = true; const detail = []; const seen = new Set();
+    for (const vw of [{ width: 1280, height: 800 }, { width: 375, height: 740 }]) { await p.setViewportSize(vw);
+      for (const pg of PAGES) { await p.goto(BASE + pg + '?lang=en');
+        for (const l of ['kk', 'ru', 'en']) { const b = p.locator('[data-testid="lang-' + l + '"]'); if (await b.count() !== 1 || !(await b.isVisible())) { ok = false; detail.push(pg + ' ' + vw.width + ' no visible lang-' + l); continue; } await b.click(); const hl = await p.evaluate(() => document.documentElement.lang); if (hl !== l) { ok = false; detail.push(pg + ' lang-' + l + ' -> html lang ' + hl); } }
+        const r = await p.evaluate(() => ({ s: [...document.querySelectorAll('[data-section]')].map(e => e.getAttribute('data-section')), cs: (document.querySelector('meta[charset]') || {}).getAttribute ? document.querySelector('meta[charset]').getAttribute('charset').toLowerCase() : '', vp: !!document.querySelector('meta[name="viewport"]'), title: document.title.trim().length, noAlt: [...document.images].filter(i => !i.hasAttribute('alt')).length, http: [...document.querySelectorAll('[src],[href]')].filter(e => /^http:\/\//.test(e.getAttribute('src') || e.getAttribute('href'))).length }));
+        r.s.forEach(x => seen.add(x)); if (r.cs !== 'utf-8' || !r.vp || !r.title || r.noAlt || r.http) { ok = false; detail.push(pg + ' ' + JSON.stringify(r)); } } }
+    await p.setViewportSize({ width: 1280, height: 800 });
+    const need = ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy']; const miss = need.filter(x => !seen.has(x)); if (miss.length) { ok = false; detail.push('missing data-section: ' + miss.join(',')); }
+    rec(tag('T-27'), 'Checker markers: lang-kk/ru/en buttons visible on every page (1280 and 375 px) and set html lang; all 8 data-section blocks; utf-8, viewport, title, alt text, no http:// assets', ok, detail.slice(0, 5).join('; ')); }
   if (errors.length) rec(tag('T-16'), 'No JavaScript errors on any visited page', false, errors.slice(0, 3).join(' | ')); else rec(tag('T-16'), 'No JavaScript errors on any visited page', true, '');
   await browser.close();
 }
 (async () => {
   // T-05 translation completeness (static)
-  const w = {}; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'site/js/translations.js'), 'utf8'), { window: w });
+  const w = {}; vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'src/js/translations.js'), 'utf8'), { window: w });
   const keys = Object.keys(w.I18N.en); let miss = [];
   for (const l of ['kk', 'ru']) for (const k of keys) if (!w.I18N[l][k] || !String(w.I18N[l][k]).trim()) miss.push(l + ':' + k);
-  const html = PAGES.map(pg => fs.readFileSync(path.join(__dirname, '..', 'site', pg), 'utf8')).join('\n'); const used = [...html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)].map(m => m[1]); const unknown = used.filter(k => !keys.includes(k));
+  const html = PAGES.map(pg => fs.readFileSync(path.join(__dirname, '..', 'src', pg), 'utf8')).join('\n'); const used = [...html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)].map(m => m[1]); const unknown = used.filter(k => !keys.includes(k));
   const pageKeys = PAGES.flatMap(pg => ['title', 'desc'].map(t => 'meta.' + pg.replace('.html', '').replace('index', 'home') + '.' + t)); const noMeta = pageKeys.filter(k => !keys.includes(k));
   rec('T-05', 'Translations complete: every key has non-empty kk, ru and en text; every key used in HTML exists; page titles/descriptions translated', !miss.length && !unknown.length && !noMeta.length, 'keys=' + keys.length + ' missing=' + miss.length + ' unknown=' + unknown.length);
   // T-11 contrast
-  const css = fs.readFileSync(path.join(__dirname, '..', 'site/css/style.css'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'src/css/style.css'), 'utf8');
   const grab = (blockStart) => { const i = css.indexOf(blockStart); const j = css.indexOf('}', i); const blk = css.slice(i, j); const o = {}; for (const m of blk.matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{6})/g)) o[m[1]] = m[2]; return o; };
   const light = grab(':root {'); const dark = Object.assign({}, light, grab(':root[data-theme="dark"] {'));
   const pairs = [['ink', 'bg'], ['body', 'bg'], ['muted', 'bg'], ['muted', 'surface'], ['brand', 'bg'], ['brand', 'surface'], ['brand-ink', 'brand-btn'], ['bg', 'ink'], ['bg', 'dark'], ['panel-ink', 'panel'], ['panel-muted', 'panel']];
   let bad = [], min = 99; for (const [n, th] of [['light', light], ['dark', dark]]) for (const [f, b] of pairs) { const r = ratio(th[f], th[b]); min = Math.min(min, r); if (r < 4.5) bad.push(n + ' ' + f + '/' + b + ' ' + r.toFixed(2)); }
   rec('T-11', 'Accessibility: text/background contrast >= 4.5:1 in light and dark themes', !bad.length, 'min ratio ' + min.toFixed(2) + (bad.length ? ' bad: ' + bad.join(', ') : ''));
   // T-18 page weight (static)
-  { const sdir = path.join(__dirname, '..', 'site'); const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]); const files = walk(sdir); const total = files.reduce((a, f) => a + fs.statSync(f).size, 0); const biggestPage = Math.max(...PAGES.map(pg => fs.statSync(path.join(sdir, pg)).size + fs.statSync(path.join(sdir, 'css/style.css')).size + fs.statSync(path.join(sdir, 'js/app.js')).size + fs.statSync(path.join(sdir, 'js/translations.js')).size));
+  { const sdir = path.join(__dirname, '..', 'src'); const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]); const files = walk(sdir); const total = files.reduce((a, f) => a + fs.statSync(f).size, 0); const biggestPage = Math.max(...PAGES.map(pg => fs.statSync(path.join(sdir, pg)).size + fs.statSync(path.join(sdir, 'css/style.css')).size + fs.statSync(path.join(sdir, 'js/app.js')).size + fs.statSync(path.join(sdir, 'js/translations.js')).size));
     rec('T-18', 'Performance: whole site under 100 KB; any page with its CSS and JS under 60 KB', total < 100 * 1024 && biggestPage < 60 * 1024, 'site total ' + (total / 1024).toFixed(1) + ' KB in ' + files.length + ' files; largest page bundle ' + (biggestPage / 1024).toFixed(1) + ' KB'); }
   // T-24 server rules (static) and T-25 the same rules on the public site
-  { const ht = fs.readFileSync(path.join(__dirname, '..', 'site', '.htaccess'), 'utf8');
+  { const ht = fs.readFileSync(path.join(__dirname, '..', 'src', '.htaccess'), 'utf8');
     const need = ['ErrorDocument 404 /404.html', 'RewriteCond %{HTTP:X-Forwarded-Proto} !https', 'RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]', "frame-ancestors 'none'", 'X-Content-Type-Options "nosniff"', 'Referrer-Policy', 'AddDefaultCharset UTF-8', 'Header set Cache-Control "no-cache"'];
     const missing = need.filter(n => !ht.includes(n));
     rec('T-24', 'Server rules file: 404 page, forced HTTPS, security headers, UTF-8', missing.length === 0, missing.length ? 'missing: ' + missing.join(' | ') : 'all rules present (checked as text; behaviour is T-25)'); }
@@ -236,7 +246,7 @@ async function run(browserType, label) {
     rec('T-25', 'Public site: http redirects to https, security headers are sent', ok, JSON.stringify({ http: plain.status || plain.error, location: (plain.headers || {}).location, csp: !!(secure.headers || {})['content-security-policy'], nosniff: (secure.headers || {})['x-content-type-options'] }));
   } else rec('T-25', 'Public site: http redirects to https, security headers are sent', null, 'needs the public URL (BASE=https://...)');
   // T-26 language alternates for search engines (static check of the built pages)
-  { const sdir = path.join(__dirname, '..', 'site'); const bad = [];
+  { const sdir = path.join(__dirname, '..', 'src'); const bad = [];
     for (const pg of PAGES) { const h = fs.readFileSync(path.join(sdir, pg), 'utf8'); for (const l of ['kk', 'ru', 'en']) { if (!h.includes('<link rel="alternate" hreflang="' + l + '" href="https://ak3zh.freedev.app/' + pg + '?lang=' + l + '">')) bad.push(pg + ':' + l); } if (!h.includes('hreflang="x-default" href="https://ak3zh.freedev.app/' + pg + '"')) bad.push(pg + ':x-default'); }
     if (fs.readFileSync(path.join(sdir, '404.html'), 'utf8').includes('hreflang')) bad.push('404.html has hreflang');
     rec('T-26', 'Language alternates: every page lists its kk, ru, en and default address as absolute https links; the error page lists none', bad.length === 0, bad.length ? 'problems: ' + bad.join(', ') : PAGES.length + ' pages x 4 links'); }
