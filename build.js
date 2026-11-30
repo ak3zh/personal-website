@@ -9,7 +9,7 @@ const SITE = 'https://ak3zh.freedev.app/';
 // The host lets browsers cache CSS and JS for 30 days, so each file is linked with a short hash of its content:
 // a changed file gets a new address and returning visitors load the new version.
 const ver = f => require('crypto').createHash('sha1').update(fs.readFileSync(path.join(__dirname, f))).digest('hex').slice(0, 8);
-const V = { css: ver('site/css/style.css'), early: ver('site/js/early.js'), tr: ver('translations.js'), app: ver('site/js/app.js') };
+const V = { css: ver('src/css/style.css'), early: ver('src/js/early.js'), tr: ver('translations.js'), app: ver('src/js/app.js') };
 const alt = file => page => page === 'notfound' ? '' : ['kk', 'ru', 'en'].map(l => '\n  <link rel="alternate" hreflang="' + l + '" href="' + SITE + file + '?lang=' + l + '">').join('') + '\n  <link rel="alternate" hreflang="x-default" href="' + SITE + file + '">';
 const sun = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.5-.1-1-.2-1.5A6 6 0 0 1 13.5 3.2 9 9 0 0 0 12 3z"/></svg>';
 // root is '' for normal pages and '/' for 404.html, which the server shows at any wrong address (also inside folders).
@@ -40,9 +40,9 @@ function layout(page, file, body, root = '') {
       </nav>
       <div class="tools">
         <div class="lang" role="group" aria-label="${esc(EN['a11y.lang'])}" data-i18n-aria="a11y.lang">
-          <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
-          <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
-          <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+          <button type="button" data-lang="kk" data-testid="lang-kk" lang="kk" aria-label="Қазақша" aria-pressed="false">KK</button>
+          <button type="button" data-lang="ru" data-testid="lang-ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+          <button type="button" data-lang="en" data-testid="lang-en" lang="en" aria-label="English" aria-pressed="true">EN</button>
         </div>
         <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="${esc(EN['theme.toggle'])}" data-i18n-aria="theme.toggle">${sun}</button>
       </div>
@@ -77,7 +77,7 @@ const body = {
         <a class="btn secondary" href="about.html" data-internal="about.html" data-i18n="home.cta.about">${esc(EN['home.cta.about'])}</a>
       </div>`,
   about: `      <h1 data-i18n="about.h1">${esc(EN['about.h1'])}</h1>
-      <div class="bento">
+      <div class="bento" data-section="education">
         <section class="card span-2">
           <h2 data-i18n="about.kbtu.h">${esc(EN['about.kbtu.h'])}</h2>
           <dl class="facts">
@@ -91,19 +91,24 @@ const body = {
           <p data-i18n="about.school.name">${esc(EN['about.school.name'])}</p>
         </section>
       </div>
+      <section data-section="subjects">
       <h2 data-i18n="about.subjects.h">${esc(EN['about.subjects.h'])}</h2>
       <ul class="list grid-3">
 ${subj}
       </ul>
-      <p class="meta" data-i18n="about.subjects.note">${esc(EN['about.subjects.note'])}</p>`,
+      <p class="meta" data-i18n="about.subjects.note">${esc(EN['about.subjects.note'])}</p>
+      </section>`,
   projects: `      <h1 data-i18n="projects.h1">${esc(EN['projects.h1'])}</h1>
+      <section data-section="projects">
       <p class="lead" data-i18n="projects.intro">${esc(EN['projects.intro'])}</p>
       <ul class="list grid-3 projects">
 ${proj('crm', `<span class="muted" data-i18n="projects.nolink">${esc(EN['projects.nolink'])}</span>`)}
 ${proj('sc', ext('https://smart-campus-room-av-2h2i.bolt.host', 'projects.demo') + ' ' + ext('https://github.com/ak3zh/smart-campus-practice12', 'projects.code'))}
 ${proj('wh', `<span class="muted" data-i18n="projects.nolink">${esc(EN['projects.nolink'])}</span>`)}
-      </ul>`,
+      </ul>
+      </section>`,
   interests: `      <h1 data-i18n="interests.h1">${esc(EN['interests.h1'])}</h1>
+      <section data-section="activities">
       <p class="lead" data-i18n="interests.intro">${esc(EN['interests.intro'])}</p>
       <ul class="pills">
         <li data-i18n="int.prog">${esc(EN['int.prog'])}</li>
@@ -112,17 +117,22 @@ ${proj('wh', `<span class="muted" data-i18n="projects.nolink">${esc(EN['projects
         <li data-i18n="int.motor">${esc(EN['int.motor'])}</li>
         <li data-i18n="int.cars">${esc(EN['int.cars'])}</li>
       </ul>
+      </section>
+      <section data-section="plans">
       <h2 data-i18n="plans.h">${esc(EN['plans.h'])}</h2>
       <ul class="list grid-3">
         <li><p data-i18n="plans.1">${esc(EN['plans.1'])}</p></li>
         <li><p data-i18n="plans.2">${esc(EN['plans.2'])}</p></li>
         <li><p data-i18n="plans.3">${esc(EN['plans.3'])}</p></li>
-      </ul>`,
+      </ul>
+      </section>`,
   contact: `      <h1 data-i18n="contact.h1">${esc(EN['contact.h1'])}</h1>
+      <section data-section="contact">
       <p class="lead" data-i18n="contact.lead">${esc(EN['contact.lead'])}</p>
       <p><a class="btn primary" href="https://github.com/ak3zh" rel="noopener noreferrer" data-i18n="contact.github">${esc(EN['contact.github'])}</a></p>
+      </section>
       <div class="bento two">
-        <section class="card">
+        <section class="card" data-section="privacy">
           <h2 data-i18n="privacy.h">${esc(EN['privacy.h'])}</h2>
           <p data-i18n="privacy.text">${esc(EN['privacy.text'])}</p>
         </section>
@@ -140,9 +150,9 @@ const glance = `        <div class="window" role="group" aria-label="${esc(EN['s
             <div><dt data-i18n="contact.h1">${esc(EN['contact.h1'])}</dt><dd><a href="https://github.com/ak3zh" rel="noopener noreferrer" data-i18n="contact.github">${esc(EN['contact.github'])}</a></dd></div>
           </dl>
         </div>`;
-body.home = `    <section class="hero"><div class="wrap">\n` + body.home.replace('<h1 ', '<h1 class="hero-title" ').replace('<p class="lead"', '<p class="lead hero-lead"').replace('<div class="actions">', '<div class="actions center">') + `\n` + glance + `\n    </div></section>`;
+body.home = `    <section class="hero" data-section="intro"><div class="wrap">\n` + body.home.replace('<h1 ', '<h1 class="hero-title" ').replace('<p class="lead"', '<p class="lead hero-lead"').replace('<div class="actions">', '<div class="actions center">') + `\n` + glance + `\n    </div></section>`;
 for (const k of ['about', 'projects', 'interests', 'contact']) body[k] = `    <div class="page wrap">\n` + body[k] + `\n    </div>`;
-for (const [p, f] of pages) fs.writeFileSync(path.join(__dirname, 'site', f), layout(p, f, body[p]));
+for (const [p, f] of pages) fs.writeFileSync(path.join(__dirname, 'src', f), layout(p, f, body[p]));
 const notFound = `    <section class="hero notfound"><div class="wrap">
       <p class="nf-code" aria-hidden="true">404</p>
       <h1 class="hero-title" data-i18n="nf.h1">${esc(EN['nf.h1'])}</h1>
@@ -151,8 +161,8 @@ const notFound = `    <section class="hero notfound"><div class="wrap">
         <a class="btn primary" href="/index.html" data-internal="/index.html" data-i18n="nf.home">${esc(EN['nf.home'])}</a>
       </div>
     </div></section>`;
-fs.writeFileSync(path.join(__dirname, 'site', '404.html'), layout('notfound', '404.html', notFound, '/'));
-fs.writeFileSync(path.join(__dirname, 'site', '.htaccess'), [
+fs.writeFileSync(path.join(__dirname, 'src', '404.html'), layout('notfound', '404.html', notFound, '/'));
+fs.writeFileSync(path.join(__dirname, 'src', '.htaccess'), [
   '# Server rules for the free host (Apache). Each block is skipped if the module is not available.',
   '',
   '# 1. The site\'s own trilingual error page for unknown addresses.',
@@ -192,7 +202,7 @@ fs.writeFileSync(path.join(__dirname, 'site', '.htaccess'), [
   '</IfModule>',
   ''
 ].join('\n'));
-fs.writeFileSync(path.join(__dirname, 'site/assets/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#14181c"/><text x="32" y="42" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#ffffff">AB</text><path d="M8 54h48" stroke="#e8a900" stroke-width="3" stroke-dasharray="8 6"/></svg>
+fs.writeFileSync(path.join(__dirname, 'src/assets/favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#14181c"/><text x="32" y="42" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="middle" fill="#ffffff">AB</text><path d="M8 54h48" stroke="#e8a900" stroke-width="3" stroke-dasharray="8 6"/></svg>
 `);
 console.log('built');
-fs.copyFileSync(path.join(__dirname, 'translations.js'), path.join(__dirname, 'site/js/translations.js'));
+fs.copyFileSync(path.join(__dirname, 'translations.js'), path.join(__dirname, 'src/js/translations.js'));
