@@ -1,0 +1,30 @@
+PASS T-05 Translations complete: every key has non-empty kk, ru and en text; every key used in HTML exists; page titles/descriptions translated - keys=84 missing=0 unknown=0
+PASS T-11 Accessibility: text/background contrast >= 4.5:1 in light and dark themes - min ratio 5.93
+PASS T-18 Performance: whole site under 100 KB; any page with its CSS and JS under 60 KB - site total 75.2 KB in 12 files; largest page bundle 50.6 KB
+PASS T-24 Server rules file: 404 page, forced HTTPS, security headers, UTF-8 - all rules present (checked as text; behaviour is T-25)
+NOT RUN T-25 Public site: http redirects to https, security headers are sent - needs the public URL (BASE=https://...)
+PASS T-26 Language alternates: every page lists its kk, ru, en and default address as absolute https links; the error page lists none - 5 pages x 4 links
+PASS T-01@chromium Navigation: 5 pages load, nav links work, aria-current correct
+PASS T-02@chromium Language switch KK/RU/EN on every page changes h1 and html lang
+PASS T-03@chromium Chosen language persists to another page - Жобалар
+PASS T-04@chromium URL ?lang=ru applied; invalid ?lang=xx falls back to a supported language - ru->ru, xx->en
+PASS T-06@chromium Responsive: no horizontal scroll at 320/375/768/1280/1920 px (5 pages x 3 languages)
+PASS T-07@chromium Links: external links have rel=noopener, internal links point to existing pages
+PASS T-08@chromium Forms: site has no forms or text inputs (nothing to submit or validate)
+PASS T-09@chromium Accessibility structure: one h1, landmarks, skip link, button names, title, description, lang
+PASS T-10@chromium Keyboard: skip link first, language buttons reachable and operable, focus outline visible - first=skip reached=true lang=kk outline=true
+PASS T-12@chromium Error handling: site still works when browser storage is blocked - errors=0
+PASS T-13@chromium Security: CSP meta, no inline scripts/styles/handlers, no external resources, crafted ?lang value is not executed
+PASS T-14@chromium Reduced motion: hero animation disabled when the user asks for less motion - animationName=none
+PASS T-15@chromium Encoding and deployed checks: UTF-8, Kazakh letters present in text (local run: HTTPS not applicable) - charset=UTF-8 kk letters on home: әғқөұүі
+PASS T-17@chromium Content: required facts in all 3 languages, 5 subjects, 3 projects, no phone/e-mail-like data, home links in first screen
+PASS T-19@chromium Cursor spotlight follows the mouse, adds no style attribute, is off with reduced motion and on touch screens
+PASS T-20@chromium Motion and grid: menu underline sits under the current item and slides on navigation, content fades out then in, language kept, cards in 3 columns on desktop and 1 on phones, no motion with reduced motion
+PASS T-21@chromium No header jump: same header box on every page, stable scrollbar space, untranslated text never shown, page still readable without JavaScript
+PASS T-22@chromium Error page: unknown address (also inside folders) returns status 404 with a styled page in the chosen language, a working link home and noindex
+PASS T-23@chromium Header steady and compact: saved theme applied before the first paint, nothing in the header animates when a page opens, on phones the header stays short and the current menu item is visible
+PASS T-27@chromium Checker markers: lang-kk/ru/en buttons visible on every page (1280 and 375 px) and set html lang; all 8 data-section blocks; utf-8, viewport, title, alt text, no http:// assets
+PASS T-16@chromium No JavaScript errors on any visited page
+NOT RUN T-BROWSER@webkit Compatibility run in webkit - browser not installed in this environment
+
+26 passed, 0 failed, 2 not run

@@ -1,0 +1,174 @@
+{
+  "base": "file://<repository>/src/",
+  "date": "2026-11-30T05:14:55.639Z",
+  "results": [
+    {
+      "id": "T-05",
+      "name": "Translations complete: every key has non-empty kk, ru and en text; every key used in HTML exists; page titles/descriptions translated",
+      "ok": true,
+      "detail": "keys=84 missing=0 unknown=0"
+    },
+    {
+      "id": "T-11",
+      "name": "Accessibility: text/background contrast >= 4.5:1 in light and dark themes",
+      "ok": true,
+      "detail": "min ratio 5.93"
+    },
+    {
+      "id": "T-18",
+      "name": "Performance: whole site under 100 KB; any page with its CSS and JS under 60 KB",
+      "ok": true,
+      "detail": "site total 75.2 KB in 12 files; largest page bundle 50.6 KB"
+    },
+    {
+      "id": "T-24",
+      "name": "Server rules file: 404 page, forced HTTPS, security headers, UTF-8",
+      "ok": true,
+      "detail": "all rules present (checked as text; behaviour is T-25)"
+    },
+    {
+      "id": "T-25",
+      "name": "Public site: http redirects to https, security headers are sent",
+      "ok": null,
+      "detail": "needs the public URL (BASE=https://...)"
+    },
+    {
+      "id": "T-26",
+      "name": "Language alternates: every page lists its kk, ru, en and default address as absolute https links; the error page lists none",
+      "ok": true,
+      "detail": "5 pages x 4 links"
+    },
+    {
+      "id": "T-01@chromium",
+      "name": "Navigation: 5 pages load, nav links work, aria-current correct",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-02@chromium",
+      "name": "Language switch KK/RU/EN on every page changes h1 and html lang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-03@chromium",
+      "name": "Chosen language persists to another page",
+      "ok": true,
+      "detail": "Жобалар"
+    },
+    {
+      "id": "T-04@chromium",
+      "name": "URL ?lang=ru applied; invalid ?lang=xx falls back to a supported language",
+      "ok": true,
+      "detail": "ru->ru, xx->en"
+    },
+    {
+      "id": "T-06@chromium",
+      "name": "Responsive: no horizontal scroll at 320/375/768/1280/1920 px (5 pages x 3 languages)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-07@chromium",
+      "name": "Links: external links have rel=noopener, internal links point to existing pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-08@chromium",
+      "name": "Forms: site has no forms or text inputs (nothing to submit or validate)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-09@chromium",
+      "name": "Accessibility structure: one h1, landmarks, skip link, button names, title, description, lang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-10@chromium",
+      "name": "Keyboard: skip link first, language buttons reachable and operable, focus outline visible",
+      "ok": true,
+      "detail": "first=skip reached=true lang=kk outline=true"
+    },
+    {
+      "id": "T-12@chromium",
+      "name": "Error handling: site still works when browser storage is blocked",
+      "ok": true,
+      "detail": "errors=0"
+    },
+    {
+      "id": "T-13@chromium",
+      "name": "Security: CSP meta, no inline scripts/styles/handlers, no external resources, crafted ?lang value is not executed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-14@chromium",
+      "name": "Reduced motion: hero animation disabled when the user asks for less motion",
+      "ok": true,
+      "detail": "animationName=none"
+    },
+    {
+      "id": "T-15@chromium",
+      "name": "Encoding and deployed checks: UTF-8, Kazakh letters present in text (local run: HTTPS not applicable)",
+      "ok": true,
+      "detail": "charset=UTF-8 kk letters on home: әғқөұүі"
+    },
+    {
+      "id": "T-17@chromium",
+      "name": "Content: required facts in all 3 languages, 5 subjects, 3 projects, no phone/e-mail-like data, home links in first screen",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-19@chromium",
+      "name": "Cursor spotlight follows the mouse, adds no style attribute, is off with reduced motion and on touch screens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-20@chromium",
+      "name": "Motion and grid: menu underline sits under the current item and slides on navigation, content fades out then in, language kept, cards in 3 columns on desktop and 1 on phones, no motion with reduced motion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-21@chromium",
+      "name": "No header jump: same header box on every page, stable scrollbar space, untranslated text never shown, page still readable without JavaScript",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-22@chromium",
+      "name": "Error page: unknown address (also inside folders) returns status 404 with a styled page in the chosen language, a working link home and noindex",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-23@chromium",
+      "name": "Header steady and compact: saved theme applied before the first paint, nothing in the header animates when a page opens, on phones the header stays short and the current menu item is visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-27@chromium",
+      "name": "Checker markers: lang-kk/ru/en buttons visible on every page (1280 and 375 px) and set html lang; all 8 data-section blocks; utf-8, viewport, title, alt text, no http:// assets",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-16@chromium",
+      "name": "No JavaScript errors on any visited page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "T-BROWSER@webkit",
+      "name": "Compatibility run in webkit",
+      "ok": null,
+      "detail": "browser not installed in this environment"
+    }
+  ]
+}
