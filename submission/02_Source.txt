@@ -1,0 +1,4 @@
+Repository: https://github.com/ak3zh/tsis01-24B030289
+Vibe platform project: not public. The site was built with Claude (Anthropic), agent workspace in the Claude app (built on Claude Code); the sessions are private and have no shareable URL. The recorded exchanges with exact prompts and responses are in ai/exchange-01.md ... ai/exchange-07.md and submission/03_AI_Evidence.pdf.
+Public site: https://ak3zh.freedev.app
+Release tag: v1.0

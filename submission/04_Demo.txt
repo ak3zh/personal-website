@@ -1,0 +1,25 @@
+URL: https://ak3zh.freedev.app
+Commit: v1.0
+Test credentials: not required (the site has no login, no forms and no user accounts)
+Known limitations:
+  1. On the first visit the free host (InfinityFree) may show its own short browser check and add "?i=1"
+     to the address before opening the page. Scripted clients without JavaScript do not get past it.
+  2. Free hosting: no uptime guarantee; the host can limit traffic or suspend inactive accounts. A new free
+     subdomain can take up to 72 hours to open everywhere because of DNS caching.
+  3. The Kazakh and Russian texts are inserted by JavaScript after the page loads (English is in the HTML as
+     the fallback). With JavaScript turned off the site is readable in English only.
+  4. Automated tests run in Chromium. Safari (WebKit) was tested by hand only (T-29, T-30), and the automated
+     run against the public URL (T-25) is not run; the public site was checked by hand in Chrome
+     (docs/04_testing.md, T-32 to T-40).
+  5. The Kazakh and Russian texts have not been reviewed by a second native speaker.
+
+Pages (each in Kazakh, Russian and English; switcher KK / RU / EN in the header of every page):
+  /index.html       Home
+  /about.html       Education and completed subjects
+  /projects.html    Projects
+  /interests.html   Interests and plans
+  /contact.html     Contact (GitHub) and privacy statement
+  any wrong address shows the site's own 404 page
+  A language can be opened directly, for example https://ak3zh.freedev.app/about.html?lang=kk
+
+Student: Akezhan Bekov, 24B030289. Repository: https://github.com/ak3zh/tsis01-24B030289
