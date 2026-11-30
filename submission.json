@@ -1,0 +1,24 @@
+{
+  "student_id": "24B030289",
+  "full_name": "Akezhan Bekov",
+  "group": "Tuesday 13:00–16:00",
+  "site_url": "https://ak3zh.freedev.app",
+  "repo_url": "https://github.com/ak3zh/tsis01-24B030289",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude (Anthropic), agent workspace in the Claude app, built on Claude Code",
+  "vibe_project_url": "",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": [
+    "On the first visit the free host (InfinityFree) may show its own short browser check and add ?i=1 to the address; scripted clients without JavaScript do not get past it.",
+    "Free hosting: no uptime guarantee, traffic limits, inactive accounts can be suspended.",
+    "Kazakh and Russian texts are inserted by JavaScript; with JavaScript off the site is readable in English only.",
+    "Automated tests run in Chromium; Safari (WebKit) was tested by hand only, and the automated run against the public URL is not run (public checks were done in a browser).",
+    "The Kazakh and Russian texts have not been reviewed by a second native speaker.",
+    "The vibe-coding sessions in the Claude app are private, so there is no public project URL; the exchanges are in ai/ and submission/03_AI_Evidence.pdf."
+  ]
+}
